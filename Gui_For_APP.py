@@ -1,9 +1,3 @@
-###FIX #########
-# I have to wait for user during log in time to attemp the 4th login. Which should be like Automatically Exit when third time clicked.
-
-
-########
-
 
 import tkinter as tk
 from tkinter import messagebox

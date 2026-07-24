@@ -84,7 +84,6 @@ def validate_login():
                 login_success = True
                 
                 tk.messagebox.showinfo(title="Login", message= "Login Sucessfull")
-                #next page call dashboard here.
                 dashboard()
                 
             else:

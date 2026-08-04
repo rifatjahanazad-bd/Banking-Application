@@ -1,3 +1,5 @@
+########
+
 import tkinter as tk
 from tkinter import messagebox
 import pandas as pd
@@ -50,8 +52,6 @@ class user:
 
     def set_balance(self, balance):
         self.__usr_balance = balance
-    
-
 
 def clear_window():
     for widget in myMainWindow.winfo_children():
@@ -79,7 +79,7 @@ def login_screen():
 
     userPass_box = tk.Entry(myMainWindow, width=100)
     userPass_box.pack(anchor=tk.W, padx=40)
-    tk.Button(myMainWindow, text= "Login", height= 2, command= lambda:validate_login(userName_box, userPass_box)).pack(pady=40)
+    tk.Button(myMainWindow, text= "Login", height= 2, width= 5, command= lambda:validate_login(userName_box, userPass_box)).pack(pady=40)
 
 def find_Data (user_id):
     row_no = None
@@ -91,7 +91,7 @@ def find_Data (user_id):
 
 def checkBalance (balance):
         if not balance.isdigit():
-            messagebox.showwarning (message= "Not a valid amount\n")
+            messagebox.showwarning (message= "Amount should be in only number\n")
             return False
         else:
             balance = int(balance)
@@ -143,8 +143,7 @@ def dashboard():
     clear_window()
     myMainWindow.title("Banking Operations")
     tk.Label(myMainWindow, text=f"Welcome, {current_user.get_name()}", font=("Arial", 14, "bold"), fg="green").pack(pady=10)
-    tk.Label(myMainWindow, text=f"Your Current Balance is : {current_user.get_balance()}\n").pack(anchor=tk.W, padx=40)
-    space()
+    tk.Label(myMainWindow, text=f"User id\t: {current_user.get_id()}\nBalance\t: {current_user.get_balance()}\n").pack(anchor=tk.W, padx=40)
 
     tk.Label(myMainWindow, text= "*********** Select an option ***********").pack()
     space()
@@ -152,53 +151,26 @@ def dashboard():
     add_bal = tk.Button(myMainWindow, text= "Add Balance", height= 2, fg="#5900FF", bg= "#DFDFDF",
                 command= lambda:ab(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
     withdraw_bal = tk.Button(myMainWindow, text= "Withdraw Balance", height= 2, fg="#5900FF", bg= "#DFDFDF",
-                command= lambda:ab(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
+                command= lambda:wb(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
     transfer_bal = tk.Button(myMainWindow, text= "Transfer Balance", height= 2, fg="#5900FF", bg= "#DFDFDF",
-                command= lambda:ab(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
+                command= lambda:tb(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
     chan_pin = tk.Button(myMainWindow, text= "Change PIN", height= 2, fg="#5900FF", bg= "#DFDFDF",
-                command= lambda:ab(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
+                command= lambda:cp(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
     exit = tk.Button(myMainWindow, text= "Sign Out", height= 2, fg="#FF0000", bg= "#FCFCFC",
-                command= lambda:sign_out(), font=("Arial", 14), width= 20).pack(pady=5, anchor= tk.CENTER)
+                command= lambda:sign_out(), font=("Arial", 14, 'bold'), width= 20).pack(pady=5, anchor= tk.CENTER)
     
 def sign_out():
     tk.messagebox.showinfo(message= f"Signed Out!!")
-    myMainWindow.destroy()
+    myMainWindow.quit()
 
-def ab():
-    clear_window()
-    myMainWindow.title("Deposit Balance")
-    space()
-    tk.Label(myMainWindow, text= "Enter Ammount:", font=("Arial", 14, "bold")).pack(pady=50)
-    balance_box = tk.Entry(myMainWindow, width= 20)
-    balance_box.pack(anchor=tk.CENTER)
-    tk.Button(myMainWindow, text= "Enter", height= 2, fg='green', font=("Arial", 14, "bold"), command= lambda:validate_add_balance(balance_box)).pack(pady=10)
-
-def validate_add_balance(balance_box):
- #re-use
-    status = False
-    balance = balance_box.get()
-    status = checkBalance(balance)
-    global pinC
-    pinC = 3
-    if (status):
-        try:
-            clear_window()
-            space()
-            msg  = f"You are depositing balance {balance} BDT." 
-            pin_Entry(msg)
-            space()
-            confirm_but = tk.Button(myMainWindow, text= "Confirm", height= 2, fg='green', bg="#FCFCFC", font=("Arial", 14, "bold"),
-                                    command= lambda:valid_with_func("valid_pin","add_balance", en_pin, balance))
-            confirm_but.pack(pady=5)
-            decline_but = tk.Button(myMainWindow, text= "Decline", height= 2, fg='red', bg="#FCFCFC",font=("Arial", 14, "bold"),
-                                    command= lambda:dashboard())
-            decline_but.pack(pady=10)
-        except:
-            messagebox.showwarning (message="An error occured.\nTry Again.")
+def decline_but():
+    decline_but = tk.Button(myMainWindow, text= "Decline", width=8, height= 2, fg='red', bg="#FCFCFC",font=("Arial", 14, "bold"),
+                            command= lambda:dashboard())
+    decline_but.pack(pady=10)
 
 def pin_Entry(msg):
     global en_pin
-    tk.Label(myMainWindow, text= msg).pack(pady=40)
+    tk.Label(myMainWindow, text= msg).pack(pady=40, padx= 10)
     tk.Label(myMainWindow, text="Enter PIN: ").pack()
     en_pin = tk.Entry(myMainWindow, width= 10)
     en_pin.pack()
@@ -231,6 +203,146 @@ def valid_pin(en_pin):
         return True
     else:
         return False
+
+def ab():
+    clear_window()
+    myMainWindow.title("Deposit Balance")
+    space()
+    tk.Label(myMainWindow, text= "Enter Ammount:", font=("Arial", 14, "bold")).pack(pady=50)
+    balance_box = tk.Entry(myMainWindow, width= 20)
+    balance_box.pack(anchor=tk.CENTER)
+    tk.Button(myMainWindow, text= "Enter", width=8, height= 2, fg='green', font=("Arial", 14, "bold"), command= lambda:validate_add_balance(balance_box)).pack(pady=10)
+ 
+def validate_add_balance(balance_box):
+ #re-use
+    status = False
+    balance = balance_box.get()
+    status = checkBalance(balance)
+    global pinC
+    pinC = 3
+    if (status):
+        try:
+            clear_window()
+            space()
+            msg  = f"You are depositing {balance} BDT." 
+            pin_Entry(msg)
+            space()
+            confirm_but = tk.Button(myMainWindow, text= "Confirm", width=8, height= 2, fg='green', bg="#FCFCFC", font=("Arial", 14, "bold"),
+                                    command= lambda:valid_with_func("valid_pin","add_balance", en_pin, balance))    
+            confirm_but.pack(pady=5)
+            decline_but()
+        except:
+            messagebox.showwarning (message="An error occured.\nTry Again.")
+            
+def wb():
+    clear_window()
+    myMainWindow.title("Withdraw Balance")
+    space()
+    tk.Label(myMainWindow, text= "Enter Ammount:", font=("Arial", 14, "bold")).pack(pady=50)
+    balance_box = tk.Entry(myMainWindow, width= 20)
+    balance_box.pack(anchor=tk.CENTER)
+    tk.Button(myMainWindow, text= "Withdraw", width=8, height= 2, fg='green', font=("Arial", 14, "bold"), 
+              command= lambda:validate_withdraw_balance(balance_box)).pack(pady=10)
+
+def tb():
+    clear_window()
+    myMainWindow.title("Transfer Balance")
+    space()
+    space()
+    space()
+    rcv_id = tk.Label(myMainWindow, text= "Enter User ID:", font=("Arial", 14, "bold"))
+    rcv_id.pack(padx=5, pady=10)
+    rcv_id_box = tk.Entry(myMainWindow, width= 15)
+    rcv_id_box.pack()
+
+    validate_but = tk.Button(myMainWindow, text= "Validate", width=8, height= 2, fg='green', font=("Arial", 14, "bold"), 
+                  command= lambda:validateRcvID(rcv_id_box))
+    validate_but.pack(pady=10)
+    
+def validateRcvID (rcv_id_box):
+    global rcvId_row
+    rcvId_row = None
+    rcvId_row = find_Data(rcv_id_box.get())
+
+    if (rcvId_row == None):
+            messagebox.showerror (message= "User ID Not Found\n")
+    else:
+        clear_window()
+        space()
+        tk.Label (myMainWindow, text="Receiver Details").pack(pady=30)
+
+        global receiver
+        receiver = user(rcvId_row)
+        receiver.Load_user_info()
+        
+        tk.Label(myMainWindow, text= f"User ID: {receiver.get_id()}", font=("Arial", 14, "bold")).pack(anchor='w', padx= 20)
+        tk.Label(myMainWindow, text= f"User Name: {receiver.get_name()}", font=("Arial", 14, "bold")).pack(anchor='w', padx= 20, pady= 5)
+
+        tk.Label(myMainWindow, text= "Enter Ammount:", font=("Arial", 14, "bold")).pack(pady=20)
+        balance_box = tk.Entry(myMainWindow, width= 20)
+        balance_box.pack(anchor=tk.CENTER)
+        
+        tk.Button(myMainWindow, text= "Transfer", width=8, height= 2, fg='green', font=("Arial", 14, "bold"), 
+                  command= lambda:validate_transfer_balance(balance_box)).pack(pady=5)
+            
+        tk.Button(myMainWindow, text= "Back", width=8, height= 2, fg='red', font=("Arial", 14, "bold"), 
+                          command= lambda:dashboard()).pack()
+        
+
+def validate_withdraw_balance(balance_box):
+ #re-use
+    status = False
+    balance = balance_box.get()
+    status = checkBalance(balance)
+    global pinC, sucess_msg
+    pinC = 3
+    if (status):
+        if (current_user.get_balance() - int (balance) < 100):
+            messagebox.showwarning (message="You don't have that money.\nTry Again.")
+            return dashboard()
+        else:
+            try:
+                clear_window()
+                space()
+                msg  = f"You are withdrawing {balance} BDT."
+                sucess_msg = f"Ammount withdrawn {balance} BDT sucessfully." 
+                pin_Entry(msg)
+                space()
+                confirm_but = tk.Button(myMainWindow, text= "Confirm", width=8, height= 2, fg='green', bg="#FCFCFC", font=("Arial", 14, "bold"),
+                                        command= lambda:valid_with_func("valid_pin","withdraw_balance", en_pin, balance))    
+                confirm_but.pack(pady=5)
+                decline_but()
+            except:
+                messagebox.showwarning (message="An error occured.\nTry Again.")
+
+def validate_transfer_balance(balance_box):
+    global pinC
+    pinC = 3
+    balance = balance_box.get()
+    global sucess_msg
+        
+    if not balance.isdigit():
+        messagebox.showwarning (message= "Amount should be in only number\n")
+    elif (int (balance) < 100):
+        messagebox.showwarning (message= "Minimum Ammount for Transfer Balance is 100 BDT\n")
+    elif (current_user.get_balance() - int (balance) < 100):
+        messagebox.showwarning (message="You don't have that money.\nTry Again.")
+        return dashboard()
+    else:
+        try:
+            clear_window()
+            space()
+            msg  = f"You are Transfering {balance} BDT."
+            sucess_msg = f"Ammount Transfered {balance} BDT sucessfully."
+            pin_Entry(msg)
+            space()
+            confirm_but = tk.Button(myMainWindow, text= "Confirm", width=8, height= 2, fg='green', bg="#FCFCFC", font=("Arial", 14, "bold"),
+                                    command= lambda:valid_with_func("valid_pin","transfer_balance", en_pin, balance))    
+            confirm_but.pack(pady=5)
+            decline_but()
+        except:
+            messagebox.showwarning (message="An error occured.\nTry Again.")
+
         
 def add_balance(balance):
     global current_user
@@ -238,6 +350,70 @@ def add_balance(balance):
     current_user.set_balance(current_user.get_balance() + balance)
     messagebox.showinfo(message=f"Deposited {balance} BDT sucessfully.")
     dashboard()
+
+def withdraw_balance(balance):
+    global current_user, sucess_msg
+    balance = int(balance)
+    current_user.set_balance(current_user.get_balance() - balance)
+    messagebox.showinfo(message=sucess_msg)
+    dashboard()
+
+def transfer_balance(balance):
+    global current_user, sucess_msg, rcv_id
+    balance = int(balance)
+
+    current_user.set_balance(current_user.get_balance() - balance)
+    receiver.set_balance(receiver.get_balance() + balance)
+
+    messagebox.showinfo(message=sucess_msg)
+    dashboard()
+
+def cp():
+
+    clear_window()
+    myMainWindow.title("Change PIN")
+    msg = f"Hello, {current_user.get_name()}\n"
+    pin_Entry(msg)
+    
+    tk.Button(myMainWindow, text= "Enter", width=8, height= 2, fg='green', bg="#FCFCFC", font=("Arial", 14, "bold"),
+                                        command= lambda:enter_new_pin()).pack()
+    decline_but()
+
+def enter_new_pin():
+    global en_pin
+    
+    myMainWindow.title("Set New Pin")
+    if (valid_pin(en_pin)):
+        clear_window()
+        space()
+        space()
+        tk.Label (myMainWindow, text= "Enter New PIN").pack(anchor='w', padx=40)
+        new_pin_box = tk.Entry(myMainWindow, width= 20)
+        new_pin_box.pack(anchor='center', pady=10)
+
+        tk.Label (myMainWindow, text= "Confirm New PIN").pack(anchor='w',padx=40)
+        new_pin_box_2 = tk.Entry(myMainWindow, width= 20)
+        new_pin_box_2.pack(anchor='center', pady=10)
+
+        confirm_but = tk.Button(myMainWindow, text= "Confirm", width=8, height= 2, fg='green', bg="#FCFCFC", font=("Arial", 14, "bold"),
+                                    command= lambda:change_pin(new_pin_box,new_pin_box_2))    
+        confirm_but.pack(pady=5)
+        decline_but()
+    else:
+        return cp()
+
+
+def change_pin(p1,p2):
+    new_pin = p1.get()
+    confirm_pin = p2.get()
+
+    if (new_pin == confirm_pin):
+        current_user.set_pin(p1)
+        messagebox.showinfo(message="Pin Changed Successfully")
+        dashboard()
+    else:
+        messagebox.showerror(message="Pin not matched")
+        cp()
 
 
 #MAIN PROCESS

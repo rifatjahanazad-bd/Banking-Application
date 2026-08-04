@@ -1,12 +1,13 @@
-########
-
 import tkinter as tk
 from tkinter import messagebox
 import pandas as pd
+
+
 myMainWindow = tk.Tk()
 myMainWindow.geometry("350x500")
 
-############# Global Variable
+############# Global Variable #############
+
 INPUT_FILE = "customerinfo.xlsx"
 userFile = pd.read_excel(INPUT_FILE)
 user_id = None
@@ -16,6 +17,7 @@ login_success = False
 op = None
 current_user = None
 
+#USER CLASS
 class user:
     def __init__(self,rowid):
         self.user_loc = rowid
@@ -45,12 +47,18 @@ class user:
 
     #set methods
     def set_pass(self, p):
+        userFile.at[user_loc, 'password'] = p
+        userFile.to_excel(INPUT_FILE, index=False)
         self.__usr_db_pass = p
 
     def set_pin(self, pin):
+        userFile.at[user_loc, 'pin'] = pin
+        userFile.to_excel(INPUT_FILE, index=False)
         self.__usr_pin = pin
 
     def set_balance(self, balance):
+        userFile.at[user_loc, 'balance'] = balance
+        userFile.to_excel(INPUT_FILE, index=False)
         self.__usr_balance = balance
 
 def clear_window():
@@ -214,7 +222,6 @@ def ab():
     tk.Button(myMainWindow, text= "Enter", width=8, height= 2, fg='green', font=("Arial", 14, "bold"), command= lambda:validate_add_balance(balance_box)).pack(pady=10)
  
 def validate_add_balance(balance_box):
- #re-use
     status = False
     balance = balance_box.get()
     status = checkBalance(balance)
@@ -288,9 +295,7 @@ def validateRcvID (rcv_id_box):
         tk.Button(myMainWindow, text= "Back", width=8, height= 2, fg='red', font=("Arial", 14, "bold"), 
                           command= lambda:dashboard()).pack()
         
-
 def validate_withdraw_balance(balance_box):
- #re-use
     status = False
     balance = balance_box.get()
     status = checkBalance(balance)
@@ -322,7 +327,7 @@ def validate_transfer_balance(balance_box):
     global sucess_msg
         
     if not balance.isdigit():
-        messagebox.showwarning (message= "Amount should be in only number\n")
+        messagebox.showwarning (message= "PIN\n")
     elif (int (balance) < 100):
         messagebox.showwarning (message= "Minimum Ammount for Transfer Balance is 100 BDT\n")
     elif (current_user.get_balance() - int (balance) < 100):
@@ -342,7 +347,6 @@ def validate_transfer_balance(balance_box):
             decline_but()
         except:
             messagebox.showwarning (message="An error occured.\nTry Again.")
-
         
 def add_balance(balance):
     global current_user
@@ -380,8 +384,8 @@ def cp():
     decline_but()
 
 def enter_new_pin():
+
     global en_pin
-    
     myMainWindow.title("Set New Pin")
     if (valid_pin(en_pin)):
         clear_window()
@@ -400,20 +404,33 @@ def enter_new_pin():
         confirm_but.pack(pady=5)
         decline_but()
     else:
+        messagebox.showwarning(message= "Wrong PIN")
         return cp()
-
 
 def change_pin(p1,p2):
     new_pin = p1.get()
     confirm_pin = p2.get()
-
-    if (new_pin == confirm_pin):
-        current_user.set_pin(p1)
-        messagebox.showinfo(message="Pin Changed Successfully")
-        dashboard()
+    
+    if (len(new_pin)== 0 or len(confirm_pin)== 0):
+        messagebox.showwarning(message="Field can not be leave empty")
+        return
+    
+    elif (not len(new_pin)== 4 or not len(confirm_pin)== 4):
+        messagebox.showwarning(message="PIN should be in only four digit")
+        return
+    
+    elif (not new_pin.isdigit() or not confirm_pin.isdigit() ):
+        messagebox.showwarning(message="No character in PIN is allowed")
+        return
+    
     else:
-        messagebox.showerror(message="Pin not matched")
-        cp()
+        if (new_pin == confirm_pin):
+            current_user.set_pin(p1)
+            messagebox.showinfo(message="Pin Changed Successfully")
+            dashboard()
+        else:
+            messagebox.showerror(message="Not matched")
+            cp()
 
 
 #MAIN PROCESS
